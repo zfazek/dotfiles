@@ -1,8 +1,28 @@
 return {
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
-    opts = require "configs.conform",
+    -- Optional: If you don't have a separate conform.nvim setup, you can place this config here
+    opts = {
+      formatters_by_ft = {
+        -- Add or ensure 'rust' is listed here
+        rust = { "rustfmt" }, -- conform will look for the 'rustfmt' command
+        lua = { "stylua" },
+        -- ... other filetypes
+      },
+      format_on_save = {
+        timeout_ms = 500,
+        lsp_fallback = true, -- Allow LSP to handle formatting if conform's formatter fails
+      },
+    },
+    init = function()
+      -- This creates the auto command to run format on save
+      vim.api.nvim_create_autocmd({ "BufWritePre" }, {
+        group = vim.api.nvim_create_augroup("ConformFormat", {}),
+        callback = function(args)
+          require("conform").format({ bufnr = args.buf, async = false })
+        end,
+      })
+    end,
   },
 
   -- These are some examples, uncomment them if you want to see them work!
@@ -13,24 +33,10 @@ return {
     end,
   },
 
-    {
+  {
     'mrcjkb/rustaceanvim',
     version = '^6', -- Recommended
     lazy = false, -- This plugin is already lazy
-    ft = "rust",
-    config = function ()
-      local mason_registry = require('mason-registry')
-      local extension_path = "$USER/.local/share/nvim/mason/packages/codelldb/extension/"
-      local codelldb_path = extension_path .. "adapter/codelldb"
-      local liblldb_path = extension_path .. "lldb/lib/liblldb.so"
-      local cfg = require('rustaceanvim.config')
-
-      vim.g.rustaceanvim = {
-        dap = {
-          adapter = cfg.get_codelldb_adapter(codelldb_path, liblldb_path),
-        },
-      }
-    end
   },
 
   {
@@ -39,33 +45,6 @@ return {
     init = function ()
       vim.g.rustfmt_autosave = 1
     end
-  },
-
-  {
-    'mfussenegger/nvim-dap',
-    config = function()
-      local dap, dapui = require("dap"), require("dapui")
-      dap.listeners.before.attach.dapui_config = function()
-        dapui.open()
-      end
-      dap.listeners.before.launch.dapui_config = function()
-        dapui.open()
-      end
-      dap.listeners.before.event_terminated.dapui_config = function()
-        dapui.close()
-      end
-      dap.listeners.before.event_exited.dapui_config = function()
-        dapui.close()
-      end
-    end,
-  },
-
-  {
-    'rcarriga/nvim-dap-ui',
-    dependencies = {"mfussenegger/nvim-dap", "nvim-neotest/nvim-nio"},
-    config = function()
-      require("dapui").setup()
-    end,
   },
 
   {
@@ -85,18 +64,16 @@ return {
     end
   },
 
-  -- {'nvim-java/nvim-java'},
-  {'mfussenegger/nvim-jdtls'},
+  -- test new blink
+  -- { import = "nvchad.blink.lazyspec" },
 
-  { 'echasnovski/mini.nvim', version = false },
-
-  {
-  	"nvim-treesitter/nvim-treesitter",
-  	opts = {
-  		ensure_installed = {
-  			"vim", "lua", "vimdoc",
-       "html", "css", "bash"
-  		},
-  	},
-  },
+  -- {
+  -- 	"nvim-treesitter/nvim-treesitter",
+  -- 	opts = {
+  -- 		ensure_installed = {
+  -- 			"vim", "lua", "vimdoc",
+  --      "html", "css"
+  -- 		},
+  -- 	},
+  -- },
 }
