@@ -1,23 +1,16 @@
 " Install vim-plug
 " curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
-" Install nodejs >= 12.12: curl -sL install-node.vercel.app/lts | sudo bash
-" :CocInstall coc-rust-analyzer coc-clangd coc-go coc-java
 
 filetype plugin indent on
-
-colorscheme evening
 
 let mapleader = "\<Space>"
 
 autocmd VimLeave * tabnext 1
-" autocmd VimLeave * NERDTreeClose  " NERDTree not installed (using nvim-tree)
 " autocmd VimLeave * mksession! Session.vim
 " autocmd VimEnter * source Session.vim
-" autocmd VimEnter * NERDTree
 
 autocmd FocusLost * :wa
-autocmd Cursormoved * checktime
 
 autocmd filetype c setlocal tabstop=4 shiftwidth=4 softtabstop=4
 " autocmd BufWritePre *.go :silent call CocAction('runCommand', 'editor.action.organizeImport')
@@ -46,9 +39,6 @@ set signcolumn=yes
 " 300ms of no cursor movement to trigger CursorHold
 set updatetime=300
 
-set t_Co=256
-set t_ut=
-
 set showcmd        " Show (partial) command in status line.
 set showmatch      " Show matching brackets.
 set ignorecase     " Do case insensitive matching
@@ -71,18 +61,13 @@ set textwidth=79
 set formatoptions=qrn1
 "set colorcolumn=81
 
-set encoding=utf-8
 set scrolloff=5
 set autoindent
-set showmode
-set nohidden
 set hidden
 set wildmenu
 set wildmode=list:longest,full
 
 hi CursorLine term=none cterm=none ctermbg=7
-set ttyfast
-set ruler
 set backspace=indent,eol,start
 set laststatus=2
 set tags=tags
@@ -103,20 +88,17 @@ nnoremap k gk
 " <leader>, shows/hides hidden characters
 nnoremap <leader>, :set invlist<cr>
 
-" <leader>g for Rg search
-noremap <leader>g :Rg<CR>
+" <leader>g live grep
+nnoremap <leader>g <Cmd>Telescope live_grep<CR>
 
-noremap <leader>f :GFiles<CR>
+nnoremap <leader>f <Cmd>Telescope git_files<CR>
 
 " Open hotkeys
-map <C-p> :Files<CR>
-nmap <leader>; :Buffers<CR>
+nnoremap <C-p> <Cmd>Telescope find_files<CR>
+nnoremap <leader>; <Cmd>Telescope buffers<CR>
 
 " Quick-save
 nmap <leader>w :wa<CR>
-
-" <leader>, shows/hides hidden characters
-nnoremap <leader>, :set invlist<cr>
 
 " moving among tabs
 nnoremap <C-Left> :tabprevious<CR>
@@ -133,11 +115,6 @@ nnoremap <silent> <A-Right> :execute 'silent! tabmove ' . tabpagenr()<CR>
 " scroll in insert mode
 inoremap <silent> <C-e> <ESC><C-e>i
 inoremap <silent> <C-y> <ESC><C-y>i
-
-inoremap { {}<ESC>i
-
-inoremap <silent><expr> <TAB> coc#pum#visible() ? coc#pum#confirm() : "\<C-g>u\<TAB>"
-inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() : "\<C-g>u\<CR>"
 
 "Disable search highlighting with a single keypress:
 map <silent> - :nohlsearch<cr>
@@ -167,9 +144,6 @@ nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
 
-let g:coc_start_at_startup=1
-
-let g:clipbrdDefaultReg = '+'
 " copy to clipboard
 " nnoremap <silent> <C-c> "+y
 
@@ -196,38 +170,17 @@ inoremap <F5> <ESC>:buffers<CR>:buffer<Space>
 nnoremap <F6> :e.<CR>
 inoremap <F6> <ESC>:e.<CR>
 
-map <F8> :NERDTreeToggle<CR>
+nnoremap <F8> <Cmd>NvimTreeToggle<CR>
 
-map <F9> :GFiles<CR>
-nnoremap <S-F9> :source Session.vim<CR>:tabnext 1<CR>:NERDTree<CR>
-
-" nnoremap <F10> :! find . -not -path "*/build/*" -a -name \* \| ~/git/ctags/ctags -L-<CR>
+nnoremap <F9> <Cmd>Telescope git_files<CR>
 
 " close window
 nnoremap <S-F11> :q<CR>1gt
 inoremap <S-F11> <ESC>:q<CR>1gt
 
-"nnoremap <silent> <F12> :wa<CR>:! cargo build && time ./target/debug/rust<CR>
-"inoremap <silent> <F12> <ESC>:wa<CR>:! cargo build && time ./targe/debug/rust<CR>
-"nnoremap <silent> <F12> :wa<CR>:! time g++ -std=c++17 -O0 main.cc && time ./a.out<CR>
-"inoremap <silent> <F12> <ESC>:wa<CR>:! time g++ -std=c++17 -O0 main.cc && time ./a.out<CR>
-"nnoremap <silent> <F12> :wa<CR>:! time g++ -O2 -g -Wall aoc01.cc && time ./a.out<CR>
-"inoremap <silent> <F12> <ESC>:wa<CR>:! time g++ -O2 -g -Wall aoc01.cc && time ./a.out<CR>
-"nnoremap <silent> <F12> :wa<CR>:! make && time ./a.out<CR>
-"inoremap <silent> <F12> <ESC>:wa<CR>:! make && time ./a.out<CR>
-"nnoremap <silent> <F12> :wa<CR>:! cargo build --release && time ./target/release/rust<CR>
-"inoremap <silent> <F12> <ESC>:wa<CR>:! cargo build --release && time ./target/release/rust<CR>
-"nnoremap <silent> <F12> :wa<CR>:! cargo run<CR>
-"inoremap <silent> <F12> <ESC>:wa<CR>:! cargo run<CR>
 nnoremap <silent> <F12> :wa<CR>:! cargo build --release && time ./target/release/rust<CR>
 inoremap <silent> <F12> <ESC>:wa<CR>:! cargo build --release && time ./target/release/rust<CR>
-"nnoremap <silent> <F12> :wa<CR>:! cargo build && time ./target/debug/rust<CR>
-"inoremap <silent> <F12> <ESC>:wa<CR>:! cargo build && time ./target/debug/rust<CR>
 
-"nnoremap <silent> <C-a> :wa<CR>:! cargo build --release && time ./target/release/rust<CR>
-"inoremap <silent> <C-a> <ESC>:wa<CR>:! cargo build --release && time ./target/release/rust<CR>
-"nnoremap <C-a> :wa<CR>:! cargo build && time ./target/debug/rust<CR>
-"inoremap <C-a> <ESC>:wa<CR>:! cargo build && time ./target/debug/rust<CR>
 nnoremap <C-a> :wa<CR>:! time cargo run --release<CR>
 inoremap <C-a> <ESC>:wa<CR>:! time cargo run --release<CR>
 
@@ -239,18 +192,4 @@ map n nzz
 if has("autocmd")
   autocmd BufReadPost * if line("'\"") > 0 && line("'\"") <= line("$")
     \| exe "normal! g'\"" | endif
-endif
-
-if v:version > 820
-    if filereadable($HOME."/.config/nvim/coc.vim")
-        execute "source ".$HOME."/.config/nvim/coc.vim"
-    endif
-endif
-
-if &term =~ '^screen'
-    " tmux will send xterm-style keys when its xterm-keys option is on
-    execute "set <xUp>=\e[1;*A"
-    execute "set <xDown>=\e[1;*B"
-    execute "set <xRight>=\e[1;*C"
-    execute "set <xLeft>=\e[1;*D"
 endif
