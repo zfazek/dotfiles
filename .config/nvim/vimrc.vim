@@ -11,7 +11,7 @@ colorscheme evening
 let mapleader = "\<Space>"
 
 autocmd VimLeave * tabnext 1
-autocmd VimLeave * NERDTreeClose
+" autocmd VimLeave * NERDTreeClose  " NERDTree not installed (using nvim-tree)
 " autocmd VimLeave * mksession! Session.vim
 " autocmd VimEnter * source Session.vim
 " autocmd VimEnter * NERDTree
@@ -31,7 +31,8 @@ set completeopt=menuone,noinsert,noselect
 " set completeopt-=preview
 
 " Permanent undo
-set undodir=~/.vim/vimdid
+" separate from Vim's ~/.vim/vimdid (undo file formats are incompatible)
+let &undodir = stdpath('state') . '/undo'
 set undofile
 
 " Avoid showing extra messages when using completion

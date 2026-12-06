@@ -67,13 +67,18 @@ return {
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
+  -- nvim-treesitter "main" needs Neovim 0.12 (vim.list); use the legacy branch on 0.11
+  {
+    "nvim-treesitter/nvim-treesitter",
+    branch = "master",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter.configs").setup {
+        ensure_installed = { "bash", "lua", "luadoc", "printf", "vim", "vimdoc", "html", "css", "markdown", "markdown_inline", "rust", "toml" },
+        highlight = { enable = true },
+        indent = { enable = true },
+      }
+    end,
+  },
 }

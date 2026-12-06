@@ -1,6 +1,13 @@
 local vimrc = vim.fn.stdpath("config") .. "/vimrc.vim"
 vim.cmd.source(vimrc)
 
+-- Block Neovim's OSC 52 / native system clipboard integration completely
+vim.g.clipboard = {
+  name = "no-clipboard",
+  copy = { ["+"] = function() end, ["*"] = function() end },
+  paste = { ["+"] = function() end, ["*"] = function() end },
+}
+
 vim.keymap.set("n", '<leader>i',
   function()
     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({0}),{0})
